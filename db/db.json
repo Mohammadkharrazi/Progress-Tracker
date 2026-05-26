@@ -1,0 +1,66 @@
+{
+  "activity": [
+    {
+      "date": "2026-05-15T14:17:06.853Z",
+      "active": true,
+      "id": "agRDf2KVMoE",
+      "tasks": [
+        {
+          "id": "1778854733620",
+          "title": "progress project",
+          "steps": [
+            {
+              "completed": true,
+              "data": "side bar implementation",
+              "id": "1778854626752"
+            },
+            {
+              "completed": true,
+              "data": "completing main progress",
+              "id": "1778854668200"
+            },
+            {
+              "completed": true,
+              "data": "synchronizing side bar and tasks",
+              "id": "1778854692111"
+            },
+            {
+              "completed": true,
+              "data": "save all of them to server properly",
+              "id": "1778854715316"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-05-18T08:20:11.246Z",
+      "active": true,
+      "id": "KMQZtkz9Fi0",
+      "tasks": [
+        {
+          "id": "1779092522922",
+          "title": "studying",
+          "steps": [
+            {
+              "completed": true,
+              "data": "data structure",
+              "id": "1779092384583"
+            },
+            {
+              "completed": false,
+              "data": "design algorithm",
+              "id": "1779092506186"
+            },
+            {
+              "completed": true,
+              "data": "data base",
+              "id": "1779622255814"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
