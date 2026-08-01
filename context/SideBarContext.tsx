@@ -1,3 +1,4 @@
+/* eslint-disable no-case-declarations */
 import {
   createContext,
   type FC,
@@ -17,7 +18,7 @@ import { TasksContext } from "./TasksContext";
 import type { task } from "../@types/task";
 import { toast } from "react-toastify";
 
-const SideBarContext = createContext<contextTypes>();
+const SideBarContext = createContext<contextTypes>({} as contextTypes);
 
 const initialState: initialContext = {
   activities: [],
@@ -26,9 +27,11 @@ const initialState: initialContext = {
 function reducer(state: initialContext, action: action): initialContext {
   switch (action.type) {
     case "addNewActivity":
+      const activity = action.payload as activity;
+
       return {
         ...state,
-        activities: [action.payload, ...state.activities],
+        activities: [activity, ...state.activities],
       };
     case "setActivityActive":
       return {
@@ -36,23 +39,23 @@ function reducer(state: initialContext, action: action): initialContext {
         activities: state.activities.map((activity) =>
           activity.id === action.payloadId
             ? { ...activity, active: true }
-            : { ...activity, active: false }
+            : { ...activity, active: false },
         ),
       };
     case "updateActivities":
+      const tasks = action.payloadTasks as task[];
+
       return {
         ...state,
         activities: state.activities.map((activity) =>
-          activity.active
-            ? { ...activity, tasks: action.payloadTasks }
-            : activity
+          activity.active ? { ...activity, tasks: tasks } : activity,
         ),
       };
     case "deleteActivity":
       return {
         ...state,
         activities: state.activities.filter(
-          (activity) => activity.id !== action.payloadId
+          (activity) => activity.id !== action.payloadId,
         ),
       };
     default:
@@ -186,7 +189,9 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
 
   // when user add task or update an step, this function will be called to update activiteis array and sending new tasks array for that specific activity to DB
   function updateActivities(tasks: task[]) {
-    const findActivity = activities.find((actvity) => actvity.active);
+    const findActivity = activities.find(
+      (actvity) => actvity.active,
+    ) as activity;
     const updatedActivity = {
       ...findActivity,
       tasks: tasks,
@@ -211,7 +216,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
     };
 
     const updatedTasks = tasks.map((t) =>
-      t.id === updatedTaskSteps.id ? updatedTaskSteps : t
+      t.id === updatedTaskSteps.id ? updatedTaskSteps : t,
     );
 
     console.log(updatedTaskSteps, updatedTasks);
@@ -229,11 +234,12 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
       // if DB is not empty, we will add the fetched data to state so we can show it
       if (data.length !== 0) {
         data.forEach((obj: activity) =>
-          dispatch({ type: "addNewActivity", payload: obj })
+          dispatch({ type: "addNewActivity", payload: obj }),
         );
         handleAddActivityTasks(data[data.length - 1]);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLoading, isError]);
 
   return (

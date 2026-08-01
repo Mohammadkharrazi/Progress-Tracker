@@ -1,6 +1,8 @@
 import { Button } from "@mui/material";
+import type { FC } from "react";
 
-function RedDeleteBtn({ onClick }) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const RedDeleteBtn: FC<{ onClick: any }> = function ({ onClick }) {
   return (
     <Button
       onClick={onClick}
@@ -16,6 +18,6 @@ function RedDeleteBtn({ onClick }) {
       ✖
     </Button>
   );
-}
+};
 
 export default RedDeleteBtn;

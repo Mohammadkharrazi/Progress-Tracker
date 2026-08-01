@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Box, Button, Modal, Typography } from "@mui/material";
 import { useContext, useEffect, useReducer } from "react";
 import { TasksContext } from "../context/TasksContext";
-import type { action, initialModal, task } from "../@types/task";
+import type { action, initialModal, step, task } from "../@types/task";
 import ErrorComponent from "./ErrorComponent";
 import { SideBarContext } from "../context/SideBarContext";
 
@@ -29,13 +29,13 @@ function reducer(state: initialModal, action: action): initialModal {
         steps: state.steps.map((step) =>
           step.id === action.payloadId
             ? { ...step, data: action.payload }
-            : step
+            : step,
         ),
         errCause: "",
         errMsg: "",
       };
     case "setSteps":
-      return { ...state, steps: action.stepsPayload };
+      return { ...state, steps: action.stepsPayload as step[] };
     case "addStepInput":
       return {
         ...state,
@@ -60,7 +60,7 @@ function reducer(state: initialModal, action: action): initialModal {
       return {
         ...state,
         errMsg: action.payload,
-        errCause: action.payloadCause,
+        errCause: action.payloadCause as string,
       };
 
     case "reset":
@@ -83,12 +83,12 @@ function AddTaskModal() {
 
   const [{ title, steps, errCause, errMsg, id }, dispatch] = useReducer(
     reducer,
-    initialState
+    initialState,
   );
 
   useEffect(() => {
     if (editing === true) {
-      const taskToEdit = tasks.find((task) => task.edit);
+      const taskToEdit = tasks.find((task) => task.edit) as task;
       dispatch({ type: "enterTitle", payload: taskToEdit.title });
       dispatch({
         type: "setSteps",
@@ -112,7 +112,8 @@ function AddTaskModal() {
 
       openCloseModal(false);
       dispatch({ type: "reset", payload: "" });
-    } catch (err) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } catch (err: any) {
       console.log(err);
       dispatch({
         type: "showError",
@@ -143,7 +144,7 @@ function AddTaskModal() {
 
     handleEditTasks(newTask);
     const updatedTasks = tasks.map((task) =>
-      task.id === newTask.id ? newTask : task
+      task.id === newTask.id ? newTask : task,
     );
     updateActivities(updatedTasks);
   }

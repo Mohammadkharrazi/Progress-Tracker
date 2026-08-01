@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, type FC } from "react";
 import ProgressStatus from "./ProgressStatus";
 import TaskStepContainer from "./TaskStepContainer";
 import Welcome from "./Welcome";
@@ -7,12 +7,15 @@ import { toast, ToastContainer } from "react-toastify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
 
-function ProgressContainer({ isMobile, setIsSideBarOpen }) {
+const ProgressContainer: FC<{
+  isMobile: boolean;
+  setIsSideBarOpen: (value: React.SetStateAction<boolean>) => void;
+}> = function ({ isMobile, setIsSideBarOpen }) {
   const { isError, error } = useContext(SideBarContext);
 
   useEffect(() => {
     if (isError)
-      toast.error(error.message, {
+      toast.error(error?.message, {
         position: "top-right",
         autoClose: 3000,
         hideProgressBar: false,
@@ -36,6 +39,6 @@ function ProgressContainer({ isMobile, setIsSideBarOpen }) {
       <TaskStepContainer />
     </div>
   );
-}
+};
 
 export default ProgressContainer;

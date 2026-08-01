@@ -6,7 +6,7 @@ import type {
   task,
 } from "../@types/task";
 
-const TasksContext = createContext<contextTypes>();
+const TasksContext = createContext<contextTypes>({} as contextTypes);
 
 const initialState: initialContext = {
   tasks: [],
@@ -20,17 +20,17 @@ function reducer(state: initialContext, action: action): initialContext {
       return {
         ...state,
         openModal: !state.openModal,
-        editing: action.booleanPayload,
+        editing: action.booleanPayload as boolean,
       };
     case "addTask":
-      return { ...state, tasks: [...state.tasks, action.taskPayload] };
+      return { ...state, tasks: [...state.tasks, action.taskPayload as task] };
     case "fillTasks":
-      return { ...state, tasks: action.tasksPayload };
+      return { ...state, tasks: action.tasksPayload as task[] };
     case "changeStepCompleteProperty":
       return {
         ...state,
         tasks: state.tasks.map((task) =>
-          task.id === action.taskPayload.id ? action.taskPayload : task
+          task.id === action.taskPayload?.id ? action.taskPayload : task,
         ),
       };
     case "deleteTask":
@@ -42,7 +42,7 @@ function reducer(state: initialContext, action: action): initialContext {
       return {
         ...state,
         tasks: state.tasks.map((task) =>
-          task.id === action.taskPayload.id ? action.taskPayload : task
+          task.id === action.taskPayload?.id ? action.taskPayload : task,
         ),
       };
     case "setTaskEditToTrue":
@@ -51,14 +51,14 @@ function reducer(state: initialContext, action: action): initialContext {
         tasks: state.tasks.map((task) =>
           task.id === action.payloadId
             ? { ...task, edit: true }
-            : { ...task, edit: false }
+            : { ...task, edit: false },
         ),
       };
     case "editTask":
       return {
         ...state,
         tasks: state.tasks.map((task) =>
-          task.id === action.taskPayload.id ? action.taskPayload : task
+          task.id === action.taskPayload?.id ? action.taskPayload : task,
         ),
       };
     default:
@@ -69,7 +69,7 @@ function reducer(state: initialContext, action: action): initialContext {
 const TasksProvider: FC<{ children: ReactNode }> = function ({ children }) {
   const [{ openModal, tasks, editing }, dispatch] = useReducer(
     reducer,
-    initialState
+    initialState,
   );
 
   function openCloseModal(edit: boolean) {

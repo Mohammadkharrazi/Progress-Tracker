@@ -7,12 +7,17 @@ import {
   faCalendarAlt,
 } from "@fortawesome/free-solid-svg-icons";
 import { Typography } from "@mui/material";
-import { useContext } from "react";
+import { useContext, type FC } from "react";
 import { SideBarContext } from "../context/SideBarContext";
 import RedDeleteBtn from "./RedDeleteBtn";
 
-function SideBar({ isMobile, setIsSideBarOpen }) {
+const SideBar: FC<{
+  isMobile: boolean;
+  setIsSideBarOpen: (value: React.SetStateAction<boolean>) => void;
+}> = function ({ isMobile, setIsSideBarOpen }) {
   const { addNewActivity } = useContext(SideBarContext);
+
+  const marginBottom = isMobile ? "0.5rem" : "0";
 
   return (
     <div className="sidebar-container">
@@ -27,7 +32,7 @@ function SideBar({ isMobile, setIsSideBarOpen }) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: isMobile && "0.5rem",
+            marginBottom,
           }}
         >
           <div>
@@ -58,6 +63,6 @@ function SideBar({ isMobile, setIsSideBarOpen }) {
       <PreviousTasksContainer />
     </div>
   );
-}
+};
 
 export default SideBar;

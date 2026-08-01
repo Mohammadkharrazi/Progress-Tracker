@@ -24,7 +24,7 @@ const TaskStep: FC<{ task: task }> = function ({ task }) {
 
   const allSteps = task.steps.length;
   const completedStepsCount = task.steps.filter(
-    (step) => step.completed
+    (step) => step.completed,
   ).length;
   const completedPercent = Math.floor((completedStepsCount * 100) / allSteps);
   return (
@@ -118,13 +118,13 @@ const TaskStep: FC<{ task: task }> = function ({ task }) {
                 checked={step.completed}
                 onChange={() => {
                   const updatedSteps = task.steps.map((s) =>
-                    s.id === step.id ? { ...s, completed: !s.completed } : s
+                    s.id === step.id ? { ...s, completed: !s.completed } : s,
                   );
                   const updatedTask = { ...task, steps: updatedSteps };
                   changeStepCompleteProperty(updatedTask);
 
                   const updatedTasks = tasks.map((t) =>
-                    t.id === updatedTask.id ? updatedTask : t
+                    t.id === updatedTask.id ? updatedTask : t,
                   );
                   updateActivities(updatedTasks);
                 }}

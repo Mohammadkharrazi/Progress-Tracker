@@ -21,7 +21,7 @@ export interface action {
 export interface contextTypes {
   activities: activity[];
   isError: boolean;
-  error: Error;
+  error: Error | null;
   addNewActivity: () => void;
   deleteTaskFromDB: (id: string) => void;
   updateActivities: (tasks: task[]) => void;

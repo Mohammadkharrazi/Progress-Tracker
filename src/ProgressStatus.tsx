@@ -17,10 +17,10 @@ function ProgressStatus() {
 
     if (stepsLeft.length > 0) return task;
   }).length;
-  const totalSteps = tasks.reduce((acc, task) => (acc += task.steps.length), 0);
+  const totalSteps = tasks.reduce((acc, task) => acc + task.steps.length, 0);
   const stepsLeft = tasks.reduce((acc, task) => {
     const notCompletedSteps = task.steps.filter(
-      (step) => !step.completed
+      (step) => !step.completed,
     ).length;
 
     acc += notCompletedSteps;
