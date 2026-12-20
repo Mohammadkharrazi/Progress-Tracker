@@ -24,6 +24,8 @@ const initialState: initialContext = {
   activities: [],
 };
 
+const API_URL = "http://localhost:9000/activity";
+
 function reducer(state: initialContext, action: action): initialContext {
   switch (action.type) {
     case "addNewActivity":
@@ -70,7 +72,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
 
   // getting activities from DB function
   const fetchActivity = async function () {
-    const res = await fetch("http://localhost:9000/activity");
+    const res = await fetch(API_URL);
 
     if (!res.ok) throw new Error("Failed to fetch");
 
@@ -85,7 +87,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
 
   // sending activities to DB function
   const postActivity = async function (newActivity: activity) {
-    const res = await fetch("http://localhost:9000/activity", {
+    const res = await fetch(API_URL, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -118,7 +120,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
   });
 
   const updateDB = async function (activity: activity) {
-    const res = await fetch(`http://localhost:9000/activity/${activity.id}`, {
+    const res = await fetch(`${API_URL}/${activity.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -143,7 +145,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
   });
 
   const deleteActivityFromDB = async function (id: string) {
-    const res = await fetch(`http://localhost:9000/activity/${id}`, {
+    const res = await fetch(`${API_URL}/${id}`, {
       method: "DELETE",
     });
 
