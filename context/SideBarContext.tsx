@@ -24,7 +24,7 @@ const initialState: initialContext = {
   activities: [],
 };
 
-const API_URL = "http://localhost:9000/activity";
+const API_URL = "http://localhost:5000/api/activity";
 
 function reducer(state: initialContext, action: action): initialContext {
   switch (action.type) {
@@ -39,7 +39,7 @@ function reducer(state: initialContext, action: action): initialContext {
       return {
         ...state,
         activities: state.activities.map((activity) =>
-          activity.id === action.payloadId
+          activity._id === action.payloadId
             ? { ...activity, active: true }
             : { ...activity, active: false },
         ),
@@ -57,7 +57,7 @@ function reducer(state: initialContext, action: action): initialContext {
       return {
         ...state,
         activities: state.activities.filter(
-          (activity) => activity.id !== action.payloadId,
+          (activity) => activity._id !== action.payloadId,
         ),
       };
     default:
@@ -120,7 +120,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
   });
 
   const updateDB = async function (activity: activity) {
-    const res = await fetch(`${API_URL}/${activity.id}`, {
+    const res = await fetch(`${API_URL}/${activity._id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
@@ -170,7 +170,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
     const newActivity = {
       date: new Date().toISOString(),
       active: false,
-      id: "",
+      _id: "",
       tasks: [],
     };
 
@@ -186,7 +186,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
   // this function will add an specific activity's tasks(find it with its Id) to state
   function handleAddActivityTasks(activity: activity) {
     handleFillTasks(activity.tasks);
-    dispatch({ type: "setActivityActive", payloadId: activity.id });
+    dispatch({ type: "setActivityActive", payloadId: activity._id });
   }
 
   // when user add task or update an step, this function will be called to update activiteis array and sending new tasks array for that specific activity to DB
@@ -230,15 +230,17 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
   useEffect(() => {
     if (isLoading === false && isError === false) {
       // check if DB's data is empty
-      if (data.length === 0) {
+      if (data.data.length === 0) {
+        console.log("no data");
         addNewActivity();
       }
       // if DB is not empty, we will add the fetched data to state so we can show it
-      if (data.length !== 0) {
-        data.forEach((obj: activity) =>
+      if (data.data.length !== 0) {
+        console.log(data.data[1]);
+        data.data.forEach((obj: activity) =>
           dispatch({ type: "addNewActivity", payload: obj }),
         );
-        handleAddActivityTasks(data[data.length - 1]);
+        handleAddActivityTasks(data.data[data.data.length - 1]);
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

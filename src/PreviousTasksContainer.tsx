@@ -19,7 +19,7 @@ function PreviousTasksContainer() {
       }}
     >
       {activities.map((obj) => (
-        <PreviousTask key={obj.id} data={obj} />
+        <PreviousTask key={obj._id} data={obj} />
       ))}
     </Box>
   );

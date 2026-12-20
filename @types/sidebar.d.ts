@@ -6,7 +6,7 @@ export interface initialContext {
 
 export interface activity {
   date: string;
-  id: string;
+  _id: string;
   active: boolean;
   tasks: task[];
 }
