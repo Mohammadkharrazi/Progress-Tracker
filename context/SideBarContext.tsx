@@ -106,9 +106,9 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
     onSuccess: (serverActivity) => {
       dispatch({
         type: "addNewActivity",
-        payload: serverActivity,
+        payload: serverActivity.data,
       });
-      handleAddActivityTasks(serverActivity);
+      handleAddActivityTasks(serverActivity.data);
     },
     onError: (err) => {
       toast.error(err.message, {
@@ -170,7 +170,7 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
     const newActivity = {
       date: new Date().toISOString(),
       active: false,
-      _id: "",
+      // _id: "",
       tasks: [],
     };
 
@@ -236,7 +236,6 @@ const SideBarProvider: FC<{ children: ReactNode }> = function ({ children }) {
       }
       // if DB is not empty, we will add the fetched data to state so we can show it
       if (data.data.length !== 0) {
-        console.log(data.data[1]);
         data.data.forEach((obj: activity) =>
           dispatch({ type: "addNewActivity", payload: obj }),
         );

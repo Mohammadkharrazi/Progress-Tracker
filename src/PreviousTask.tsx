@@ -11,7 +11,6 @@ const PreviousTask: FC<{ data: activity }> = function ({ data }) {
   const { tasks, date, active } = data;
   const { handleAddActivityTasks, handleDeleteActivity } =
     useContext(SideBarContext);
-  console.log(active);
   const totalSteps = tasks.reduce((acc, task) => {
     acc += task.steps.length;
     return acc;
@@ -45,7 +44,9 @@ const PreviousTask: FC<{ data: activity }> = function ({ data }) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: "0.2rem" }}>
-        <RedDeleteBtn onClick={() => handleDeleteActivity(data._id)} />
+        <RedDeleteBtn
+          onClick={() => handleDeleteActivity(data._id as string)}
+        />
         <Typography
           variant="body1"
           sx={{
