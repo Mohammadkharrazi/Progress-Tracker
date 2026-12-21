@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "server": "json-server --watch db/db.json --port 9000"
+    "server": "npm --prefix server run dev"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

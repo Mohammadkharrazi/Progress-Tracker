@@ -24,7 +24,7 @@ const initialState: initialContext = {
   activities: [],
 };
 
-const API_URL = "http://localhost:5000/api/activity";
+const API_URL = "/api/activity";
 
 function reducer(state: initialContext, action: action): initialContext {
   switch (action.type) {
