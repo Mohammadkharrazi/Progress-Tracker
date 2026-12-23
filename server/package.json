@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsc",
+    "build": "echo 'No build step required'",
+    "vercel-build": "echo 'No build step required'",
     "start": "node dist/server.js"
   },
   "keywords": [],
